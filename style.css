@@ -1,0 +1,717 @@
+/* Import a clean, modern font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* --- :root VARIABLES --- */
+:root {
+    --primary-color: #007aff; /* Tech Blue */
+    --dark-color: #1a1a1c;
+    --light-color: #f4f4f9;
+    --text-color: #333;
+    --success-color: #28a745;
+    --danger-color: #dc3545; /* Red for validation */
+}
+
+/* --- GLOBAL STYLES --- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background: var(--light-color);
+    color: var(--text-color);
+}
+
+main {
+    padding-top: 80px; /* Offset for the sticky header */
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3 {
+    color: var(--dark-color);
+}
+
+/* --- QOL: PRELOADER --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#preloader.loaded {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid var(--light-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- HEADER & NAVIGATION --- */
+.main-header {
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 1rem 5%;
+    position: fixed; /* Changed to fixed */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: box-shadow 0.3s ease;
+}
+
+.main-header.scrolled {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul a {
+    color: var(--text-color);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav ul a:hover {
+    color: var(--primary-color);
+}
+
+/* --- CTA (Call to Action) BUTTON --- */
+.cta-button {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 122, 255, 0.3);
+    color: #fff; /* Ensure text stays white */
+}
+
+/* --- HERO SECTION (Homepage) --- */
+#hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4rem 5%;
+    min-height: 80vh;
+    background: #fff;
+    max-width: 1200px;
+    margin: 80px auto 2rem auto; /* Start below header, add margin */
+    border-radius: 12px;
+}
+
+.hero-content {
+    flex-basis: 50%;
+    padding-right: 2rem;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #555;
+}
+
+.hero-image {
+    flex-basis: 50%;
+    text-align: center;
+}
+
+.hero-image img {
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* --- HOW IT WORKS SECTION --- */
+#how-it-works {
+    padding: 4rem 5%;
+    max-width: 1200px;
+    margin: 2rem auto;
+    background: #fff;
+    border-radius: 12px;
+}
+
+#how-it-works h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.how-it-works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: center;
+}
+
+.how-it-works-step {
+    padding: 1rem;
+}
+
+.how-it-works-step .step-number {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* --- FEATURES SECTION (Homepage) --- */
+#features {
+    padding: 4rem 5%;
+    max-width: 1200px;
+    margin: 2rem auto;
+}
+
+#features h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* QOL FEATURE 5: Card Hover */
+}
+
+/* QOL FEATURE 5: Card Hover */
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.feature-card h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+/* --- TESTIMONIALS SECTION --- */
+#testimonials {
+    padding: 4rem 5%;
+    max-width: 1200px;
+    margin: 2rem auto;
+}
+
+#testimonials h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.testimonial-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+}
+
+.testimonial-card blockquote {
+    margin: 0;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #555;
+    position: relative;
+    padding-left: 2rem;
+    border-left: 4px solid var(--primary-color);
+}
+
+.testimonial-card cite {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    font-style: normal;
+}
+
+/* --- QOL FEATURE: FAKE COMPATIBILITY CHECKER --- */
+#compatibility-checker {
+    background: var(--dark-color);
+    color: #fff;
+    padding: 4rem 5%;
+    border-radius: 12px;
+    max-width: 1200px;
+    margin: 3rem auto;
+    text-align: center;
+}
+
+#compatibility-checker h2 {
+    color: #fff;
+    font-size: 2.5rem;
+}
+
+.checker-box {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.checker-box input {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 8px;
+    width: 300px;
+}
+
+.checker-box button {
+    border: none;
+    cursor: pointer;
+}
+
+#checker-result {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    height: 20px; /* Reserve space to prevent layout jump */
+}
+
+
+/* --- GENERAL PAGE STYLES (for Order, Thanks, Support, etc.) --- */
+.page-content {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+}
+
+.page-content.text-center {
+    text-align: center;
+}
+
+.text-large {
+    font-size: 1.2rem;
+    line-height: 1.7;
+}
+
+.price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* --- ABOUT PAGE: TEAM --- */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.team-member img {
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 4px solid var(--light-color);
+}
+
+.team-member h3 {
+    margin-bottom: 0.25rem;
+}
+
+.team-member p {
+    margin-top: 0;
+    color: #777;
+    font-weight: 600;
+}
+
+
+/* --- FORM STYLES (for Checkout & Survey) --- */
+.form-container {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+}
+
+.form-container h1 {
+    text-align: center;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 95%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* QOL 3: Validation */
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-group .radio-group {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+/* --- QOL FEATURE: LIVE FORM VALIDATION --- */
+/* We target inputs that are :invalid AND the user has interacted with them */
+.form-group input:invalid:not(:placeholder-shown):not(:focus) {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 5px rgba(220, 53, 69, 0.3);
+}
+
+.form-group input:valid:not(:placeholder-shown) {
+    border-color: var(--success-color);
+    box-shadow: 0 0 5px rgba(40, 167, 69, 0.3);
+}
+
+/* --- Q&A / SUPPORT PAGE --- */
+.faq-item {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.faq-item summary {
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 1.5rem;
+    cursor: pointer;
+    list-style: none; /* Removes default triangle */
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none; /* Hides default triangle in Chrome/Safari */
+}
+
+.faq-item summary::after {
+    content: '+'; /* Custom marker */
+    float: right;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.faq-item[open] summary::after {
+    content: '−'; /* Change marker when open */
+}
+
+.faq-item div {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    border-top: 1px solid #eee;
+    line-height: 1.7;
+}
+
+/* --- FOOTER --- */
+.main-footer {
+    text-align: center;
+    padding: 2rem 5%;
+    margin-top: 3rem;
+    border-top: 1px solid #ddd;
+    background: #fff;
+    color: #777;
+}
+
+/* --- QOL: BACK TO TOP BUTTON --- */
+#back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary-color);
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 1.5rem;
+    line-height: 50px;
+    cursor: pointer;
+    z-index: 999;
+    
+    /* Hidden by default */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+#back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* --- QOL: COOKIE BANNER --- */
+#cookie-banner {
+    position: fixed;
+    bottom: -100%; /* Start hidden */
+    left: 0;
+    right: 0;
+    background: var(--dark-color);
+    color: #fff;
+    padding: 1.5rem 5%;
+    z-index: 1001;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+    transition: bottom 0.5s ease;
+}
+
+#cookie-banner.show {
+    bottom: 0;
+}
+
+#cookie-banner p {
+    margin: 0;
+    color: #eee;
+}
+
+#cookie-banner button {
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+/* --- QOL: SCROLL-REVEAL ANIMATIONS --- */
+
+/* This is the "before" state: 
+  Elements are hidden, slightly lower, and ready to fade in. 
+*/
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* This is the "after" state (the 'visible' class): 
+  We add this class with JavaScript when the element scrolls into view.
+*/
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- BLOG PAGE STYLES --- */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.blog-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+    overflow: hidden; /* To contain the image */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.blog-card-image {
+    width: 100%;
+    height: 200px;
+    background: var(--light-color); /* Placeholder color */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-style: italic;
+}
+
+.blog-card-content {
+    padding: 1.5rem;
+}
+
+.blog-card-content h3 {
+    margin-top: 0;
+}
+
+.blog-card-content .cta-button {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+}
+
+/* --- LEGAL TEXT STYLES --- */
+.legal-text h3 {
+    margin-top: 2.5rem;
+    border-bottom: 2px solid var(--light-color);
+    padding-bottom: 0.5rem;
+}
+
+/* --- "PRO" FOOTER STYLES --- */
+.main-footer {
+    padding: 4rem 5% 2rem 5%;
+    background: #fff;
+    border-top: 1px solid #ddd;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr; /* 4 columns */
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-column h4 {
+    color: var(--dark-color);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.footer-column .logo {
+    margin-bottom: 1rem;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-column ul a {
+    color: #555;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul a:hover {
+    color: var(--primary-color);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 3rem auto 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icons a {
+    color: #777;
+    font-size: 1.5rem; /* For demo text. Replace with icons */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--primary-color);
+}
